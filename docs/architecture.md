@@ -35,7 +35,8 @@ flowchart TB
     mbbsd --> data
     mbbsd -.-> nest
     nest -.->|快取檔案| data
-    prod -.->|文章來源待確認| data
+    prod -.->|原用 rsync，改版後停用| data
+    gobbs -.->|規劃：改由 Lemmy API 取得資料| nest
     clients -.->|尚未接上| nest
 ```
 
@@ -52,6 +53,6 @@ flowchart TB
 
 ## 待確認
 
-- 正式站的文章如何進到開發站？目前只收到 12/14 以前的文章。
-- go-pttbbs 的文章檔頭格式仍是舊版，和改版後的 c-pttbbs 不一致。
+- 開發站原本用 rsync 取得正式站的資料，c-pttbbs 改版後停用，目前只收到 12/14 以前的文章。改由 Lemmy API 取得的方式見 [#17](https://github.com/Ptt-official-app/innovation-labs/issues/17)。
+- go-pttbbs 的文章檔頭格式看起來仍是舊版，和改版後的 c-pttbbs 不一致（讀程式碼推斷，尚未實測）。
 - `nest.svc` 的 Lemmy API（v3）能否供外部 App 使用？中台使用的是 Lemmy v4。
